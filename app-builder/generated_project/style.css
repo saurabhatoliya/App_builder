@@ -1,0 +1,148 @@
+/*
+  Calculator UI Styles
+  -------------------------------------------------
+  This stylesheet defines responsive styling for the calculator
+  component. It introduces a set of CSS custom properties (variables)
+  for colours, font‑sizes and spacing, then applies them to the
+  calculator markup found in index.html.
+*/
+
+:root {
+  /* Colours */
+  --calc-bg: #ffffff;               /* Calculator container background */
+  --calc-bg-dark: #f4f4f4;          /* Slightly darker background for display */
+  --calc-text: #212121;            /* Primary text colour */
+  --calc-button-bg: #e0e0e0;       /* Normal button background */
+  --calc-button-bg-hover: #d5d5d5;
+  --calc-operator-bg: #ff9800;     /* +, -, *, / */
+  --calc-operator-bg-hover: #fb8c00;
+  --calc-equal-bg: #4caf50;        /* = button */
+  --calc-equal-bg-hover: #43a047;
+  --calc-clear-bg: #e74c3c;        /* C button */
+  --calc-clear-bg-hover: #c0392b;
+
+  /* Font sizes */
+  --calc-font-base: 1rem;
+  --calc-font-display: 2rem;
+  --calc-font-button: 1.5rem;
+
+  /* Spacing & sizing */
+  --calc-max-width: 320px;
+  --calc-border-radius: 10px;
+  --calc-gap: 8px;
+  --calc-button-height: 60px;
+}
+
+/* Calculator container */
+.calculator {
+  max-width: var(--calc-max-width);
+  margin: 2rem auto; /* centre horizontally with vertical spacing */
+  background: var(--calc-bg);
+  border-radius: var(--calc-border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: var(--calc-gap);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Display */
+#display {
+  height: 4rem;
+  font-size: var(--calc-font-display);
+  line-height: 4rem;
+  text-align: right;
+  padding: 0 var(--calc-gap);
+  background: var(--calc-bg-dark);
+  color: var(--calc-text);
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: var(--calc-gap);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--calc-gap);
+}
+
+/* Individual button */
+.buttons button {
+  width: 100%;
+  height: var(--calc-button-height);
+  font-size: var(--calc-font-button);
+  font-family: inherit;
+  background: var(--calc-button-bg);
+  color: var(--calc-text);
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.buttons button:hover {
+  background: var(--calc-button-bg-hover);
+}
+
+.buttons button:active {
+  transform: translateY(1px);
+}
+
+/* Special button styles */
+button[data-value="C"] {
+  background: var(--calc-clear-bg);
+  color: #fff;
+  border: none;
+}
+button[data-value="C"]:hover {
+  background: var(--calc-clear-bg-hover);
+}
+
+button[data-value="="] {
+  background: var(--calc-equal-bg);
+  color: #fff;
+  border: none;
+}
+button[data-value="="]:hover {
+  background: var(--calc-equal-bg-hover);
+}
+
+button[data-value="/"],
+button[data-value="*"],
+button[data-value="+"],
+button[data-value="-"] {
+  background: var(--calc-operator-bg);
+  color: #fff;
+  border: none;
+}
+button[data-value="/"],
+button[data-value="*"],
+button[data-value="+"],
+button[data-value="-"]:hover {
+  background: var(--calc-operator-bg-hover);
+}
+
+/* Disabled placeholder buttons (the empty ones in the last row) */
+button[disabled] {
+  visibility: hidden; /* keep grid structure but hide */
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .calculator {
+    margin: 1rem auto;
+  }
+
+  #display {
+    font-size: 1.5rem;
+    height: 3rem;
+    line-height: 3rem;
+  }
+
+  .buttons button {
+    height: 50px;
+    font-size: 1.2rem;
+  }
+}
